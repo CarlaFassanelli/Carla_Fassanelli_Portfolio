@@ -1,5 +1,4 @@
 const express = require('express');
-const session = require('express-session');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs/promises');
@@ -20,6 +19,8 @@ const UPLOADS_DIR = path.join(PUBLIC_DIR, 'assets', 'images', 'uploads');
 const ADMIN_USER = process.env.ADMIN_USER || 'carladev';
 const ADMIN_PASS = process.env.ADMIN_PASS || 'cambia-esto-ya';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'cambia-esta-session-secret';
+const ADMIN_TOKEN_COOKIE = 'portfolio_admin_token';
+const ADMIN_TOKEN_TTL_MS = 1000 * 60 * 60 * 8;
 
 if (!process.env.ADMIN_USER || !process.env.ADMIN_PASS || !process.env.SESSION_SECRET) {
   console.warn('[WARN] Estas usando credenciales o secret por defecto. Configura .env antes de publicar.');
@@ -31,23 +32,95 @@ if (IS_PRODUCTION) {
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(
-  session({
-    name: 'portfolio_admin_session',
-    secret: SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: IS_PRODUCTION,
-      maxAge: 1000 * 60 * 60 * 8,
-    },
-  })
-);
 
 app.use(express.static(PUBLIC_DIR));
 app.use('/admin/static', express.static(ADMIN_DIR));
+
+function parseCookies(req) {
+  const header = req.headers?.cookie || '';
+  return header
+    .split(';')
+    .map(part => part.trim())
+    .filter(Boolean)
+    .reduce((acc, part) => {
+      const eq = part.indexOf('=');
+      if (eq <= 0) return acc;
+      const key = part.slice(0, eq);
+      const value = part.slice(eq + 1);
+      acc[key] = decodeURIComponent(value);
+      return acc;
+    }, {});
+}
+
+function signAdminToken(username) {
+  const payload = {
+    u: String(username || ADMIN_USER),
+    exp: Date.now() + ADMIN_TOKEN_TTL_MS,
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const signature = crypto
+    .createHmac('sha256', SESSION_SECRET)
+    .update(encodedPayload)
+    .digest('base64url');
+
+  return `${encodedPayload}.${signature}`;
+}
+
+function verifyAdminToken(token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+
+  const [encodedPayload, receivedSignature] = parts;
+  const expectedSignature = crypto
+    .createHmac('sha256', SESSION_SECRET)
+    .update(encodedPayload)
+    .digest('base64url');
+
+  const validSignature =
+    receivedSignature.length === expectedSignature.length &&
+    crypto.timingSafeEqual(Buffer.from(receivedSignature), Buffer.from(expectedSignature));
+  if (!validSignature) return null;
+
+  let payload;
+  try {
+    payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+
+  if (!payload?.u || !payload?.exp || Number(payload.exp) < Date.now()) {
+    return null;
+  }
+
+  return { user: String(payload.u) };
+}
+
+function getAuthFromRequest(req) {
+  const cookies = parseCookies(req);
+  const token = cookies[ADMIN_TOKEN_COOKIE];
+  return verifyAdminToken(token);
+}
+
+function setAdminAuthCookie(res, username) {
+  const token = signAdminToken(username);
+  res.cookie(ADMIN_TOKEN_COOKIE, token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: IS_PRODUCTION,
+    maxAge: ADMIN_TOKEN_TTL_MS,
+    path: '/',
+  });
+}
+
+function clearAdminAuthCookie(res) {
+  res.clearCookie(ADMIN_TOKEN_COOKIE, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: IS_PRODUCTION,
+    path: '/',
+  });
+}
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
@@ -60,7 +133,9 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 function requireAuth(req, res, next) {
-  if (req.session?.isAdmin) {
+  const auth = getAuthFromRequest(req);
+  if (auth) {
+    req.adminUser = auth.user;
     return next();
   }
   return res.status(401).json({ success: false, error: 'No autorizado' });
@@ -148,7 +223,7 @@ function sortProjects(projects) {
 }
 
 app.get('/admin/login', (req, res) => {
-  if (req.session?.isAdmin) {
+  if (getAuthFromRequest(req)) {
     return res.redirect('/admin');
   }
   return res.sendFile(path.join(ADMIN_DIR, 'login.html'));
@@ -157,29 +232,27 @@ app.get('/admin/login', (req, res) => {
 app.post('/admin/login', (req, res) => {
   const { username, password } = req.body || {};
   if (username === ADMIN_USER && password === ADMIN_PASS) {
-    req.session.isAdmin = true;
-    req.session.user = ADMIN_USER;
+    setAdminAuthCookie(res, ADMIN_USER);
     return res.json({ success: true });
   }
   return res.status(401).json({ success: false, message: 'Credenciales invalidas' });
 });
 
 app.post('/admin/logout', (req, res) => {
-  req.session.destroy(() => {
-    res.clearCookie('portfolio_admin_session');
-    res.json({ success: true });
-  });
+  clearAdminAuthCookie(res);
+  return res.json({ success: true });
 });
 
 app.get('/admin/check-auth', (req, res) => {
-  if (!req.session?.isAdmin) {
+  const auth = getAuthFromRequest(req);
+  if (!auth) {
     return res.json({ authenticated: false });
   }
-  return res.json({ authenticated: true, user: req.session.user || ADMIN_USER });
+  return res.json({ authenticated: true, user: auth.user || ADMIN_USER });
 });
 
 app.get('/admin', (req, res) => {
-  if (!req.session?.isAdmin) {
+  if (!getAuthFromRequest(req)) {
     return res.redirect('/admin/login');
   }
   return res.sendFile(path.join(ADMIN_DIR, 'index.html'));
