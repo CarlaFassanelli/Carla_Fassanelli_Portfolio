@@ -281,7 +281,7 @@ button { border: none; background: none; cursor: pointer; font: inherit; }
 
 .hero__name {
   font-family: var(--font-title); font-weight: 900;
-  font-size: clamp(2.9rem, 8.5vw, 6.6rem);
+  font-size: clamp(2.3rem, 6.9vw, 5.3rem);
   line-height: .95; letter-spacing: .01em;
   position: relative; display: inline-block; user-select: none;
 }
@@ -1632,7 +1632,7 @@ html, body { overflow-x: hidden; }
 }
 
 @media (max-width: 480px) {
-  .hero__name      { font-size: clamp(2.2rem, 14vw, 3.6rem); }
+  .hero__name      { font-size: clamp(1.9rem, 11.5vw, 3rem); }
   .footer__bottom  { justify-content: center; text-align: center; }
   .nav__logo-text  { font-size: 1.15rem; }
 }
