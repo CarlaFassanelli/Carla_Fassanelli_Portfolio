@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CarlaDev | Panel de Administracion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="/admin/static/admin.css"/>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <span>CARLA<em>DEV</em></span>
+      <p>// ADMIN PANEL //</p>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">NAVEGACION</div>
+      <a href="#dashboard" class="sidebar__link active" data-view="dashboard">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+      </a>
+      <a href="#projects" class="sidebar__link" data-view="projects">
+        <i class="fa-solid fa-folder-open"></i> Proyectos
+      </a>
+      <a href="#add-project" class="sidebar__link" data-view="add-project">
+        <i class="fa-solid fa-plus"></i> Agregar Proyecto
+      </a>
+      <div class="sidebar__section" style="margin-top:1.5rem">ACCESO</div>
+      <a href="/" class="sidebar__link" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-eye"></i> Ver Portfolio
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <button class="btn-logout" id="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> CERRAR SESION
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <span class="topbar__title" id="topbar-title">Dashboard</span>
+      <span class="topbar__badge" id="topbar-badge">// SECURE</span>
+      <div class="topbar__actions">
+        <span class="mono-small" id="admin-greeting"></span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div id="view-dashboard" class="view">
+        <div class="stats-row" id="stats-row">
+          <div class="stat-card"><div class="stat-card__num" id="stat-total">0</div><div class="stat-card__label">TOTAL PROYECTOS</div></div>
+          <div class="stat-card"><div class="stat-card__num" id="stat-web">0</div><div class="stat-card__label">WEB DEV</div></div>
+          <div class="stat-card"><div class="stat-card__num" id="stat-design">0</div><div class="stat-card__label">DISENO</div></div>
+          <div class="stat-card"><div class="stat-card__num" id="stat-video">0</div><div class="stat-card__label">VIDEO</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel__header">
+            <span class="panel__title">ULTIMOS PROYECTOS</span>
+            <span class="panel__title-tag mono">// RECIENTES</span>
+            <button class="btn btn-primary btn-sm" style="margin-left:auto" id="dashboard-new-btn">
+              <i class="fa-solid fa-plus"></i> Nuevo
+            </button>
+          </div>
+          <div class="panel__body" id="recent-projects-body">
+            <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>CARGANDO...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-projects" class="view" style="display:none">
+        <div class="panel">
+          <div class="panel__header">
+            <span class="panel__title">GESTION DE PROYECTOS</span>
+            <span class="panel__title-tag mono">// DETALLE DEL PROYECTO</span>
+            <button class="btn btn-primary btn-sm" style="margin-left:auto" id="projects-add-btn">
+              <i class="fa-solid fa-plus"></i> Agregar
+            </button>
+          </div>
+          <div class="panel__body">
+            <div id="projects-table-wrap">
+              <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>CARGANDO...</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-add-project" class="view" style="display:none">
+        <div class="panel">
+          <div class="panel__header">
+            <span class="panel__title">NUEVO PROYECTO</span>
+            <span class="panel__title-tag mono">// CLASIFICAR ARCHIVO</span>
+          </div>
+          <div class="panel__body">
+            <form id="add-project-form" enctype="multipart/form-data">
+              <div class="form-row">
+                <div class="field">
+                  <label for="ap-title">TITULO *</label>
+                  <input type="text" id="ap-title" name="title" required placeholder="Nombre del proyecto"/>
+                </div>
+                <div class="field">
+                  <label for="ap-category">CATEGORIA *</label>
+                  <select id="ap-category" name="category" required>
+                    <option value="">-- Seleccionar --</option>
+                    <option value="web">Web Development</option>
+                    <option value="design">Graphic Design</option>
+                    <option value="video">Video Editing</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row full">
+                <div class="field">
+                  <label for="ap-desc">DESCRIPCION</label>
+                  <textarea id="ap-desc" name="description" placeholder="Descripcion del proyecto..."></textarea>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="ap-tags">TAGS (separados por coma)</label>
+                  <input type="text" id="ap-tags" name="tags" placeholder="HTML, CSS, React"/>
+                </div>
+                <div class="field">
+                  <label for="ap-link">LINK DEL PROYECTO</label>
+                  <input type="url" id="ap-link" name="link" placeholder="https://..."/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="ap-media">IMAGEN / VIDEO</label>
+                  <input type="file" id="ap-media" name="media" accept="image/*,video/*"/>
+                  <div class="upload-preview" id="ap-preview"></div>
+                </div>
+                <div class="field">
+                  <label for="ap-video-url">URL DE VIDEO (opcional)</label>
+                  <input type="url" id="ap-video-url" name="videoUrl" placeholder="https://..."/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="ap-order">ORDEN</label>
+                  <input type="number" id="ap-order" name="order" value="0" min="0"/>
+                </div>
+                <div class="field" style="justify-content:flex-end">
+                  <div class="field-check">
+                    <input type="checkbox" id="ap-featured" name="featured"/>
+                    <label for="ap-featured">DESTACADO EN PORTFOLIO</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="ap-submit">
+                  <i class="fa-solid fa-upload"></i> CLASIFICAR PROYECTO
+                </button>
+                <button type="button" class="btn btn-secondary" id="ap-cancel-btn">
+                  <i class="fa-solid fa-xmark"></i> CANCELAR
+                </button>
+              </div>
+              <div id="ap-status" class="status-line"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>EDITAR PROYECTO</h3>
+        <button class="modal-close-btn" id="edit-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-project-form" enctype="multipart/form-data">
+          <input type="hidden" id="ep-id" name="id"/>
+          <div class="form-row">
+            <div class="field"><label>TITULO *</label><input type="text" id="ep-title" name="title" required/></div>
+            <div class="field">
+              <label>CATEGORIA *</label>
+              <select id="ep-category" name="category" required>
+                <option value="web">Web Development</option>
+                <option value="design">Graphic Design</option>
+                <option value="video">Video Editing</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field"><label>DESCRIPCION</label><textarea id="ep-desc" name="description"></textarea></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>TAGS</label><input type="text" id="ep-tags" name="tags"/></div>
+            <div class="field"><label>LINK</label><input type="url" id="ep-link" name="link"/></div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>NUEVA IMAGEN/VIDEO</label>
+              <input type="file" id="ep-media" name="media" accept="image/*,video/*"/>
+              <div class="upload-preview" id="ep-preview"></div>
+            </div>
+            <div class="field"><label>URL VIDEO</label><input type="url" id="ep-video-url" name="videoUrl"/></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>ORDEN</label><input type="number" id="ep-order" name="order" value="0" min="0"/></div>
+            <div class="field" style="justify-content:flex-end">
+              <div class="field-check">
+                <input type="checkbox" id="ep-featured" name="featured"/>
+                <label for="ep-featured">DESTACADO</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> GUARDAR</button>
+            <button type="button" class="btn btn-secondary" id="edit-cancel-btn"><i class="fa-solid fa-xmark"></i> CANCELAR</button>
+          </div>
+          <div id="ep-status" class="status-line"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i><span id="toast-msg"></span></div>
+
+  <script src="/admin/static/admin.js"></script>
+</body>
+</html>

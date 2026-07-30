@@ -1,0 +1,4371 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Carla - Carla Isabella Fassanelli. Diseñador Gráfico, Editora de Vídeo y Full Stack Developer." />
+  <meta name="keywords" content="Carla, Carla Fassanelli, Full Stack Developer, Diseño Gráfico, Edición Video, Portfolio" />
+  <title>Carla Isabella Fassanelli</title> 
+  <link rel="icon" type="image/png" href="assets/images/branding/logo1.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/images/branding/logo1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Barlow+Condensed:ital,wght@0,100;0,300;0,400;0,600;0,700;0,900;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ════ NAVEGACION ════ -->
+  <nav class="nav" id="navbar" role="navigation" aria-label="Navegacion principal">
+    <div class="nav__container">
+      <a href="#inicio" class="nav__logo" id="nav-logo" aria-label="CarlaDev Inicio">
+        <span class="nav__logo-text">C<span class="nav__logo-accent">F</span></span>
+        <span class="nav__logo-sub">// PORTAFOLIO WEB //</span>
+      </a>
+
+      <ul class="nav__links" id="nav-links" role="list">
+        <li><a href="#inicio"     class="nav__link active" id="nav-inicio"     data-label="01">Inicio</a></li>
+        <li><a href="#sobre"      class="nav__link"        id="nav-sobre"      data-label="02">Sobre mí</a></li>
+        <li><a href="#portfolio" class="nav__link"        id="nav-portfolio" data-label="03">Portfolio</a></li>
+        <li><a href="#servicios"  class="nav__link"        id="nav-servicios"  data-label="04">Servicios</a></li>
+      </ul>
+
+      <div class="nav__controls">
+
+        <button class="nav__theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+
+        <button class="nav__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- ════ HERO ════ -->
+
+  <section class="hero" id="inicio" aria-label="Seccion principal">
+
+    <!-- Reticle -->
+
+    <div class="target-reticle" id="target-reticle" aria-hidden="true">
+      <div class="target-reticle__corner tl"></div>
+      <div class="target-reticle__corner tr"></div>
+      <div class="target-reticle__corner bl"></div>
+      <div class="target-reticle__corner br"></div>
+      <div class="target-reticle__cross-h"></div>
+      <div class="target-reticle__cross-v"></div>
+    </div>
+
+    <!-- Ink splashes (visible on both modes) -->
+
+    <div class="ink-bg" aria-hidden="true">
+
+      <svg class="ink-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+
+        <defs>
+          <filter id="ink-rough">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="ink-blur">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
+        </defs>
+
+        <ellipse cx="260" cy="480" rx="300" ry="360" class="ink-shape" opacity="0.12" filter="url(#ink-rough)"/>
+        <ellipse cx="150" cy="110" rx="130" ry="85"  class="ink-shape" opacity="0.08" filter="url(#ink-rough)"/>
+        <ellipse cx="1100" cy="200" rx="150" ry="200" class="ink-shape" opacity="0.07" filter="url(#ink-rough)"/>
+        <ellipse cx="330" cy="430" rx="55" ry="55" fill="#D90429" opacity="0.18" filter="url(#ink-blur)"/>
+        <path d="M0 600 Q 200 550 600 620 T 1440 580" class="ink-stroke" stroke-width="160" fill="none" opacity="0.07" filter="url(#ink-rough)" stroke-linecap="round"/>
+        <path d="M-60 700 Q 300 680 700 730 T 1500 700" class="ink-stroke" stroke-width="70" fill="none" opacity="0.1" filter="url(#ink-rough)" stroke-linecap="round"/>
+        <circle cx="680" cy="150" r="18" class="ink-shape" opacity="0.12"/>
+        <circle cx="720" cy="180" r="9"  class="ink-shape" opacity="0.09"/>
+        <circle cx="640" cy="200" r="12" class="ink-shape" opacity="0.10"/>
+        <circle cx="750" cy="130" r="5"  fill="#D90429" opacity="0.85"/>
+        <circle cx="780" cy="160" r="7"  fill="#D90429" opacity="0.5"/>
+      </svg>
+
+    </div>
+
+    <!-- Contenido principal -->
+
+    <div class="hero__content">
+      <div class="hero__tag mono">
+        <span class="hero__tag-dot"></span>
+        DESARROLLADORA WEB // CREATIVA
+      </div>
+      <h1 class="hero__name" id="hero-name">
+        <span class="hero__name-line" data-text="CARLADEV">CARLA FASSANELLI</span>
+      </h1>
+      <p class="hero__subtitle">
+        Full Stack Developer <span class="accent">&bull;</span>
+        Diseñadora Gráfica <span class="accent">&bull;</span>
+        Editora de Vídeo
+      </p>
+      <div class="hero__divider" aria-hidden="true">
+        <span class="hero__divider-line"></span>
+        <span class="hero__divider-icon"><i class="fa-solid fa-crosshairs"></i></span>
+        <span class="hero__divider-line"></span>
+      </div>
+      <div class="hero__actions">
+        <a href="#portfolio" class="btn btn--primary" id="btn-portfolio">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Ver Portfolio</span>
+          <span class="btn__glitch" aria-hidden="true"></span>
+        </a>
+
+        <a href="assets/docs/Carla Fassanelli CV.pdf" download class="btn btn--cv" id="btn-cv">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Descargar CV</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="hero__scroll" aria-label="Desplazar hacia abajo">
+      <span class="hero__scroll-label mono">SCROLL</span>
+      <span class="hero__scroll-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+    </div>
+
+  </section>
+
+  <!-- ════ SOBRE MI ════ -->
+
+  <section class="about section" id="sobre" aria-label="Sobre mi">
+    <div class="section__header">
+      <span class="section__num mono">02</span>
+      <h2 class="section__title">Sobre mí</h2>
+      <span class="section__line" aria-hidden="true"></span>
+    </div>
+
+    <div class="about__content">
+      <div class="about__intro">
+        <div class="about__badge mono">// ACERCA DE MÍ</div>
+        <h3 class="about__intro-title">Diseño, desarrollo y contenido digital.</h3>
+        <p class="about__text">
+          Soy desarrolladora Full Stack, diseñadora gráfica y creadora de contenido digital, con una visión integral para construir proyectos que conectan estética, funcionalidad y estrategia.
+        </p>
+        <p class="about__text">
+          Trabajo con tecnologías modernas, identidad visual y contenido audiovisual para ofrecer soluciones completas, claras y con impacto real en cada marca o emprendimiento.
+        </p>
+
+        <div class="about__highlights">
+          <span class="about__chip">Full Stack</span>
+          <span class="about__chip">Diseño gráfico</span>
+          <span class="about__chip">Edición de video</span>
+          <span class="about__chip">Redes sociales</span>
+        </div>
+
+      </div>
+
+      <div class="about__panel">
+        <div class="about__panel-header">
+          <h3 class="about__panel-title mono">// HABILIDADES</h3>
+          <span class="about__panel-badge">Disponible</span>
+        </div>
+
+        <div class="about__skills">
+
+          <article class="skill-card">
+            <div class="skill-card__head">
+              <i class="fa-solid fa-code"></i>
+              <span>Desarrollo web</span>
+            </div>
+            <p>Creo sitios y aplicaciones modernas, con foco en rendimiento, seguridad y una experiencia de usuario clara y atractiva.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card__head">
+              <i class="fa-solid fa-pen-nib"></i>
+              <span>Diseño gráfico</span>
+            </div>
+            <p>Diseño piezas visuales, identidad y contenido que refuerzan la imagen y el mensaje de cada proyecto.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card__head">
+              <i class="fa-solid fa-film"></i>
+              <span>Contenido digital</span>
+            </div>
+            <p>Planifico y produzco contenido para redes sociales y video, cuidando la estética y el impacto de cada publicación.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card__head">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <span>Servicio técnico</span>
+            </div>
+            <p>Ofrezco soporte y mantenimiento de equipos, con diagnóstico claro y soluciones confiables para cada necesidad.</p>
+          </article>
+
+        </div>
+
+        <div class="tech-icons" aria-label="Tecnologias">
+          <div class="tech-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
+          <div class="tech-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div>
+          <div class="tech-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div>
+          <div class="tech-icon" title="Node.js"><i class="fa-brands fa-node-js"></i></div>
+          <div class="tech-icon" title="Python"><i class="fa-brands fa-python"></i></div>
+          <div class="tech-icon" title="GitHub"><i class="fa-brands fa-github"></i></div>
+          <div class="tech-icon" title="Base de datos"><i class="fa-solid fa-database"></i></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+    <!-- ════ PORTFOLIO ════ -->
+
+  <section class="portfolio section" id="portfolio" aria-label="Portfolio">
+    <div class="section__header">
+      <span class="section__num mono">03</span>
+      <h2 class="section__title">Portfolio</h2>
+      <span class="section__line" aria-hidden="true"></span>
+    </div>
+
+    <div class="portfolio__filters" role="tablist" aria-label="Categorias">
+      <button class="filter-btn active" role="tab" data-filter="all"    id="filter-all"    aria-selected="true">Todos</button>
+      <button class="filter-btn"        role="tab" data-filter="web"    id="filter-web"    aria-selected="false">Desarrollo Web</button>
+      <button class="filter-btn"        role="tab" data-filter="design" id="filter-design" aria-selected="false">Diseño</button>
+      <button class="filter-btn"        role="tab" data-filter="video"  id="filter-video"  aria-selected="false">Videos</button>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card" data-category="web">
+        <div class="project-card__media">
+
+          <a href="https://mendoza-tour-and-transfer.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir proyecto Mendoza Tour and Transfer">
+            <img src="assets/images/branding/proyecto.png" alt="Proyecto Mendoza Tour and Transfer">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Web • Landing</p>
+          <h3 class="project-card__title">Mendoza Tour and Transfer</h3>
+          <p class="project-card__desc">Plataforma moderna para traslados y tours privados, con enfoque visual, claridad de información y experiencia de usuario.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">React</span>
+            <span class="project-card__tag">UI</span>
+            <span class="project-card__tag">Responsive</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card project-card--dino" data-category="web">
+        <div class="project-card__media">
+
+          <a href="https://carlafassanelli.github.io/DinoSmashTest/" target="_blank" rel="noopener noreferrer" aria-label="Abrir proyecto Dino Smash Test">
+            <img src="assets/images/branding/proyecto2.png" alt="Proyecto Dino Smash Test">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Web • E-commerce</p>
+          <h3 class="project-card__title">Dino Smash</h3>
+          <p class="project-card__desc">Diseño de una experiencia de venta rápida para hamburguesas, con menú claro y enfoque comercial para captar clientes.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">HTML</span>
+            <span class="project-card__tag">CSS</span>
+            <span class="project-card__tag">JS</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card project-card--magia" data-category="web">
+        <div class="project-card__media">
+
+          <a href="https://carlafassanelli.github.io/MagiaEscenicaTest/" target="_blank" rel="noopener noreferrer" aria-label="Abrir proyecto Magia Escénica Test">
+            <img src="assets/images/branding/proyecto3.jpeg" alt="Proyecto Magia Escénica Test">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Web • Diseño</p>
+          <h3 class="project-card__title">Magia Escénica</h3>
+          <p class="project-card__desc">Propuesta visual enfocada en una identidad artística y escénica, con una estética más evocadora y moderna.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Branding</span>
+            <span class="project-card__tag">Visual</span>
+            <span class="project-card__tag">UX</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo1.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 1">
+            <img src="assets/images/branding/logo1.jpeg" alt="Logo 1">
+          </a>
+
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Tejiendo Sueños</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo3.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 3">
+            <img src="assets/images/branding/logo3.jpeg" alt="Logo 3">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Dino Smash</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo4.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 4">
+            <img src="assets/images/branding/logo4.jpeg" alt="Logo 4">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Dinomarket</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo5.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 5">
+            <img src="assets/images/branding/logo5.jpeg" alt="Logo 5">
+          </a>
+          <div class="project-card__overlay">
+
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Mendoza Tour & Transfer</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <a href="assets/images/branding/logo6.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 6">
+            <img src="assets/images/branding/logo6.jpeg" alt="Logo 6">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Liveto</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo7.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 7">
+            <img src="assets/images/branding/logo7.jpeg" alt="Logo 7">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Enamórate del punto</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo8.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 8">
+            <img src="assets/images/branding/logo8.jpeg" alt="Logo 8">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Enamórate del punto</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo9.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 9">
+            <img src="assets/images/branding/logo9.jpeg" alt="Logo 9">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Tecnofix</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <a href="assets/images/branding/logo10.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo 10">
+            <img src="assets/images/branding/logo10.jpeg" alt="Logo 10">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Palta</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+        <div class="project-card__media">
+          <a href="assets/images/branding/logo.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir logo">
+            <img src="assets/images/branding/logo.jpeg" alt="Logo">
+          </a>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Logo</p>
+          <h3 class="project-card__title">Logo Magia Escénica</h3>
+          <p class="project-card__desc">Diseño de logo.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Logo</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- BEGIN AUTO-INSERTED DESIGN IMAGES (1 (1) - 1 (94)) -->
+
+      <!-- Cards generated automatically -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (2).png" alt="Imagen 1 (2)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Stickers</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (3).png" alt="Imagen 1 (3)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (4).png" alt="Imagen 1 (4)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (5).png" alt="Imagen 1 (5)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- Auto-inserted remaining design images 1 (6) -> 1 (94) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (6).png" alt="Imagen 1 (6)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (7).png" alt="Imagen 1 (7)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (8).png" alt="Imagen 1 (8)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (9).png" alt="Imagen 1 (9)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (10).png" alt="Imagen 1 (10)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- BEGIN AUTO-INSERTED IMAGES 1 (11) - 1 (30) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (11).png" alt="Imagen 1 (11)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (12).png" alt="Imagen 1 (12)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (13).png" alt="Imagen 1 (13)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Imagen 1 (13)</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (14).png" alt="Imagen 1 (14)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (15).png" alt="Imagen 1 (15)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (16).png" alt="Imagen 1 (16)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (17).png" alt="Imagen 1 (17)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (18).png" alt="Imagen 1 (18)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (19).png" alt="Imagen 1 (19)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (20).png" alt="Imagen 1 (20)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (21).png" alt="Imagen 1 (21)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (22).png" alt="Imagen 1 (22)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- CONTINUE AUTO-INSERT: IMAGES 1 (23) - 1 (44) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (23).png" alt="Imagen 1 (23)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (24).png" alt="Imagen 1 (24)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (25).png" alt="Imagen 1 (25)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (26).png" alt="Imagen 1 (26)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (27).png" alt="Imagen 1 (27)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (28).png" alt="Imagen 1 (28)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (29).png" alt="Imagen 1 (29)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (30).png" alt="Imagen 1 (30)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (31).png" alt="Imagen 1 (31)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (32).png" alt="Imagen 1 (32)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- CONTINUE AUTO-INSERT: IMAGES 1 (33) - 1 (54) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (33).png" alt="Imagen 1 (33)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (34).png" alt="Imagen 1 (34)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (35).png" alt="Imagen 1 (35)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (36).png" alt="Imagen 1 (36)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (37).png" alt="Imagen 1 (37)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (38).png" alt="Imagen 1 (38)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (39).png" alt="Imagen 1 (39)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (40).png" alt="Imagen 1 (40)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (41).png" alt="Imagen 1 (41)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (42).png" alt="Imagen 1 (42)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- CONTINUE AUTO-INSERT: IMAGES 1 (43) - 1 (64) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (43).png" alt="Imagen 1 (43)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (44).png" alt="Imagen 1 (44)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (45).png" alt="Imagen 1 (45)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Imagen 1 (45)</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (46).png" alt="Imagen 1 (46)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (47).png" alt="Imagen 1 (47)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          
+          <img src="assets/images/designs/1 (48).png" alt="Imagen 1 (48)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (49).png" alt="Imagen 1 (49)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (50).png" alt="Imagen 1 (50)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (51).png" alt="Imagen 1 (51)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+          <div class="project-card__border" aria-hidden="true"></div>
+
+        </article>
+
+      <!-- CONTINUE AUTO-INSERT: IMAGES 1 (52) - 1 (74) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (52).png" alt="Imagen 1 (52)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (53).png" alt="Imagen 1 (53)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (54).png" alt="Imagen 1 (54)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (55).png" alt="Imagen 1 (55)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (56).png" alt="Imagen 1 (56)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (57).png" alt="Imagen 1 (57)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (58).png" alt="Imagen 1 (58)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (59).png" alt="Imagen 1 (59)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- CONTINUE AUTO-INSERT: IMAGES 1 (60) - 1 (74) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (60).png" alt="Imagen 1 (60)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (61).png" alt="Imagen 1 (61)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (62).png" alt="Imagen 1 (62)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (63).png" alt="Imagen 1 (63)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (64).png" alt="Imagen 1 (64)">
+
+          <div class="project-card__overlay">
+
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (65).png" alt="Imagen 1 (65)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- CONTINUE AUTO-INSERT: IMAGES 1 (66) - 1 (80) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (66).png" alt="Imagen 1 (66)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (67).png" alt="Imagen 1 (67)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (68).png" alt="Imagen 1 (68)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (69).png" alt="Imagen 1 (69)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (70).png" alt="Imagen 1 (70)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (71).png" alt="Imagen 1 (71)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (72).png" alt="Imagen 1 (72)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (73).png" alt="Imagen 1 (73)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (74).png" alt="Imagen 1 (74)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- FINAL AUTO-INSERT: IMAGES 1 (75) - 1 (94) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (75).png" alt="Imagen 1 (75)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (76).png" alt="Imagen 1 (76)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Comidas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (77).png" alt="Imagen 1 (77)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (78).png" alt="Imagen 1 (78)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (79).png" alt="Imagen 1 (79)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (80).png" alt="Imagen 1 (80)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- FINALIZE: IMAGES 1 (81) - 1 (94) appended in next step -->
+
+      <!-- FINAL AUTO-INSERT: IMAGES 1 (81) - 1 (94) -->
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (81).png" alt="Imagen 1 (81)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (82).png" alt="Imagen 1 (82)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (83).png" alt="Imagen 1 (83)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (84).png" alt="Imagen 1 (84)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Viandas</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (85).png" alt="Imagen 1 (85)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (86).png" alt="Imagen 1 (86)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (87).png" alt="Imagen 1 (87)">
+
+          <div class="project-card__overlay">
+
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Dino Smash</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+          <img src="assets/images/designs/1 (88).png" alt="Imagen 1 (88)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Magia Escènica</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (89).png" alt="Imagen 1 (89)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (90).png" alt="Imagen 1 (90)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Magia Escènica</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (91).png" alt="Imagen 1 (91)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Magia Escènica</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (92).png" alt="Imagen 1 (92)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Flyer de Magia Escènica</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (93).png" alt="Imagen 1 (93)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="design">
+
+        <div class="project-card__media">
+
+          <img src="assets/images/designs/1 (94).png" alt="Imagen 1 (94)">
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Diseño • Imagen</p>
+          <h3 class="project-card__title">Post de IG</h3>
+          <p class="project-card__desc">Diseño gráfico.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Imagen</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- INICIO: Tarjetas de Vídeos V1 (1) - V1 (43) -->
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DXP0vmPEQwm/?igsh=bXZpdDJ2enlvYzQw">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (1).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (1)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DXTbZHoDokW/?igsh=MTZ4ZjA4ZDV1YnM4Mg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (2).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (2)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DXTf_hWjrll/?igsh=MTF2ZDJuY2xlM2d5Mw==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (3).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (3)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DXa3Mlkjrqk/?igsh=dmVsYmg2NmV0ZnFw">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (4).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (4)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DXcMBc0EbBA/?igsh=MWh2ZmVhYXVlNGw0Nw==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (5).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (5)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DXfHyOiEbBT/?igsh=czhhOThmZHpsdHB3">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (6).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (6)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DX-lFxSJUl9/?igsh=MXAyMGM3M2t5NzhndA==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (7).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (7)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYBCLD3x3Rt/?igsh=eGV5NHR2amNkMWQ=">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (8).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (8)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYGCE7rRKYd/?igsh=cnRsNTBudmEwNDI2">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (9).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (9)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- Bloque 10-19 -->
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYM-iuCxvCu/?igsh=M2xweThsYjY2aG9j">
+
+        <div class="project-card__media">
+          <video src="assets/images/videos/V1 (10).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (10)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYSzgm2RbYM/?igsh=M2xuN2lmd3RtdGd6">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (11).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (11)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYUb9omRxo6/?igsh=eWxyNHVqMHI0bjNr">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (12).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (12)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYYLaMOxA7K/?igsh=MThvcm1qZzhqc281MA==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (13).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (13)"></video>
+
+          <div class="project-card__overlay">
+
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYcmWchR5F9/?igsh=MWR4Y3JwaHQzeXN4ag==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (14).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (14)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYfB0duRBNI/?igsh=MTZiYmgwMjF4ZnhuMA==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (15).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (15)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYifJk4xqiR/?igsh=MWlrMWtkYjUxdnlpYg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (16).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (16)"></video>
+
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYnr3InRDJ8/?igsh=MWdyNm82Yzd6cWxrcQ==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (17).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (17)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYnzN0BRG6q/?igsh=MWcycDB6NG1vcWxzNw==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (18).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (18)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DYu-tUJhBev/?igsh=bHl3emVxMnB5ZThq">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (19).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (19)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- Bloque 20-29 -->
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DY-ViI8R3DF/?igsh=emMwOWNlZnY3bGhs">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (20).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (20)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZAxPkeRgD0/?igsh=MWpvMDlqMDd3czZpbg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (21).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (21)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZDoSldxHOS/?igsh=MWRoYW1ucHZnY3NiOA==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (22).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (22)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZGkgbwx3HV/?igsh=MWx1dXd4a2dxN3dmeg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (23).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (23)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZIeICMRmwQ/?igsh=M3RibjNmeWNvdGRx">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (24).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (24)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZNfDkfRekf/?igsh=NmQwMnJjMmJuamF2">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (25).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (25)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- Bloque 26-34 -->
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZTSAdjR4MP/?igsh=MXh6enRjNHhnbnIwOQ==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (26).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (26)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZTUBpQxAWA/?igsh=MW91NTg2Z3UyYjJ1eA==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (27).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (27)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZYqoaqxaCY/?igsh=MWdnNDg4bGRrOXk3aQ==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (28).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (28)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZd2Wpjx_TA/?igsh=MXZ4ZWJxem9wbDZrYQ==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (29).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (29)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- Bloque 30-39 -->
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZisVvixg9z/?igsh=MTd1cHVyaWN2bzUzbg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (30).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (30)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZkoaJOx-pZ/?igsh=MW5lbGJuZnFqaDY4dQ==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (31).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (31)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZnWC6jRhNv/?igsh=ZHE2a3pteW02d25q">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (32).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (32)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZn8mW7RJwk/?igsh=MWM0YmtudTFrdDllaA==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (33).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (33)"></video>
+
+          <div class="project-card__overlay">
+
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZxsBQTxehV/?igsh=eTgzMGxqMnU1eTdi">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (34).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (34)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DZ_R5EMhTGy/?igsh=OHd1bnBpOGRqemhy">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (35).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (35)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- Bloque 36-43 -->
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/DazHtzmR97o/?igsh=MXFhZHV6N29nYTZvZg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (36).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (36)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/Da0F2mPRC9R/?igsh=c3Npd3kxYjE1bGUw">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (37).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (37)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/reel/Da6OnecxKrT/?igsh=MTF1bzY1ZW96ZnpyNg==">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (38).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (38)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Reels</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/dino_mark3t">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (39).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (39)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Vìdeo de Dino Smash</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/dino_mark3t">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (40).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (40)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Vìdeo de Dino Smash</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/dino_mark3t">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (41).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (41)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Vìdeo de Dino Smash</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/dino_mark3t">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (42).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (42)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Vìdeo de Dino Smash</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <article class="project-card" data-category="video" data-ig-url="https://www.instagram.com/dino_mark3t">
+
+        <div class="project-card__media">
+
+          <video src="assets/images/videos/V1 (43).mp4" preload="metadata" controls muted playsinline aria-label="Video V1 (43)"></video>
+          <div class="project-card__overlay">
+            <span class="project-card__overlay-icon"><i class="fa-solid fa-play"></i></span>
+          </div>
+
+        </div>
+
+        <div class="project-card__body">
+
+          <p class="project-card__cat mono">Vídeo • Edición</p>
+          <h3 class="project-card__title">Vìdeo de Comidas</h3>
+          <p class="project-card__desc">Clip de muestra.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">Video</span>
+          </div>
+
+        </div>
+
+        <div class="project-card__border" aria-hidden="true"></div>
+
+      </article>
+
+      <!-- FIN: Tarjetas de Vídeos -->
+
+    <div class="portfolio__empty hidden" id="portfolio-empty">
+
+        <i class="fa-solid fa-folder-xmark"></i>
+
+        <p class="mono">SIN ARCHIVOS PARA ESTA CATEGORIA</p>
+
+      </div>
+
+    </section>
+
+    <!-- ════ SERVICIOS ════ -->
+
+    <section class="services section" id="servicios" aria-label="Servicios">
+
+    <div class="section__header">
+
+      <span class="section__num mono">04</span>
+
+      <h2 class="section__title">Servicios</h2>
+
+      <span class="section__line" aria-hidden="true"></span>
+
+    </div>
+
+    <div class="services__grid">
+
+      <article class="service-card service-card--1" id="service-webdev">
+        <div class="service-card__background" aria-hidden="true"></div>
+        <div class="service-card__content">
+          <div class="service-card__icon"><i class="fa-solid fa-code"></i></div>
+          <div class="service-card__num mono">01</div>
+          <h3 class="service-card__title">Full Stack Development</h3>
+          <p class="service-card__desc">Desarrollo de aplicaciones web completas, desde la interfaz hasta el servidor y la base de datos.</p>
+
+          <ul class="service-card__list">
+            <li>Desarrollo Web a Medida</li>
+            <li>Landing pages y portfolios</li>
+            <li>Sistemas de Gestión (CRUD)</li>
+            <li>Paneles Administrativos</li>
+            <li>Integración de APIs</li>
+            <li>Optimización y Mantenimiento Web</li>
+          </ul>
+        </div>
+        <div class="service-card__border" aria-hidden="true"></div>
+      </article>
+
+      <article class="service-card service-card--2" id="service-design">
+        <div class="service-card__background" aria-hidden="true"></div>
+        <div class="service-card__content">
+          <div class="service-card__icon"><i class="fa-solid fa-pen-ruler"></i></div>
+          <div class="service-card__num mono">02</div>
+          <h3 class="service-card__title">Diseño Gráfico</h3>
+          <p class="service-card__desc">Identidad visual, logotipos, banners, flyers y material gráfico digital e impreso de alta calidad.</p>
+
+          <ul class="service-card__list">
+            <li>Branding e identidad visual</li>
+            <li>Diseño para redes sociales</li>
+            <li>Flyers, banners y cartelería</li>
+            <li>Material gráfico digital e impreso</li>
+          </ul>
+        </div>
+        <div class="service-card__border" aria-hidden="true"></div>
+      </article>
+
+      <article class="service-card service-card--3" id="service-video">
+        <div class="service-card__background" aria-hidden="true"></div>
+        <div class="service-card__content">
+          <div class="service-card__icon"><i class="fa-solid fa-clapperboard"></i></div>
+          <div class="service-card__num mono">03</div>
+          <h3 class="service-card__title">Edición de Vídeo</h3>
+          <p class="service-card__desc">Edición profesional de contenido audiovisual para redes sociales, YouTube y publicidad con efectos cinematograficos.</p>
+
+          <ul class="service-card__list">
+            <li>Reels, Shorts y TikTok</li>
+            <li>Vídeos para Youtube</li>
+            <li>Motion Graphics y subtítulos animados</li>
+            <li>Corrección de color y audio</li>
+          </ul>
+        </div>
+        <div class="service-card__border" aria-hidden="true"></div>
+      </article>
+
+      <article class="service-card service-card--4" id="service-cm">
+        <div class="service-card__background" aria-hidden="true"></div>
+        <div class="service-card__content">
+          <div class="service-card__icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <div class="service-card__num mono">04</div>
+          <h3 class="service-card__title">Community Manager</h3>
+          <p class="service-card__desc">Gestion integral de redes sociales, contenido estrategico y crecimiento de marca en plataformas digitales.</p>
+
+          <ul class="service-card__list">
+            <li>Gestión de redes sociales</li>
+            <li>Creación de contenido</li>
+            <li>Diseño de publicaciones</li>
+            <li>Edición de Rells y Vídeos</li>
+            <li>Estrategia digital</li>
+            <li>Análisis de métricas</li>
+          </ul>
+        </div>
+        <div class="service-card__border" aria-hidden="true"></div>
+      </article>
+
+      <article class="service-card service-card--5" id="service-tech">
+        <div class="service-card__background" aria-hidden="true"></div>
+        <div class="service-card__content">
+          <div class="service-card__icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <div class="service-card__num mono">05</div>
+          <h3 class="service-card__title">Reparacion PC / Celular</h3>
+          <p class="service-card__desc">Servicio técnico de hardware y software para computadoras y teléfonos. Diagnostico, reparación y optimización.</p>
+          
+          <ul class="service-card__list">
+            <li>Reparacion de hardware y software</li>
+            <li>Cambio de módulos, baterías y pin de carga</li>
+            <li>Desbloqueo y configuración de cuentas de Google (FRP)</li>
+            <li>Flasheo y actualización de sistemas</li>
+            <li>Diagnóstico y mantenimiento preventivo</li>
+          </ul>
+        </div>
+        <div class="service-card__border" aria-hidden="true"></div>
+      </article>
+
+    </div>
+
+  </section>
+
+  
+  <!-- ════ FOOTER ════ -->
+
+  <footer class="footer" role="contentinfo">
+
+    <div class="footer__top">
+
+      <span class="footer__logo">C<span class="accent">F</span></span>
+      <div class="footer__sep" aria-hidden="true"></div>
+      <span class="footer__tagline mono">// PORTFOLIO WEB //</span>
+      <a href="/admin/login" class="secret-admin-link" aria-label="Acceso privado"></a>
+
+    </div>
+
+  </footer>
+
+  <!-- Modal de proyecto -->
+
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-label="Detalle del proyecto" hidden>
+
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+
+    <div class="modal__box">
+
+      <button class="modal__close" id="modal-close" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal__media"   id="modal-media"></div>
+      <div class="modal__content">
+
+        <span class="modal__category mono" id="modal-category"></span>
+        <h3  class="modal__title"         id="modal-title"></h3>
+        <p   class="modal__desc"          id="modal-desc"></p>
+        <div class="modal__tags"          id="modal-tags"></div>
+        <a   class="btn btn--primary"     id="modal-link" href="#" target="_blank" rel="noopener" style="display:none">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Proyecto
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/2622445228" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="main.js"></script>
+
+</body>
+
+</html>
+

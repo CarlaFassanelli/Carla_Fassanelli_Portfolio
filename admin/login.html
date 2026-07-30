@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CarlaDev | Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="/admin/static/login.css"/>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="glow-orb"></div>
+
+  <div class="login-wrap">
+    <div class="login-logo">
+      <span>CARLA<em>DEV</em></span>
+      <p>// ADMIN ACCESS //</p>
+    </div>
+
+    <div class="login-card">
+      <h2>// AUTHENTICATION REQUIRED</h2>
+
+      <div class="form-group">
+        <label for="login-user">OPERADOR</label>
+        <input type="text" id="login-user" placeholder="Usuario" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label for="login-pass">CLAVE DE ACCESO</label>
+        <input type="password" id="login-pass" placeholder="Contraseña" autocomplete="current-password"/>
+      </div>
+
+      <button class="btn-login" id="btn-login">
+        <i class="fa-solid fa-lock-open"></i> ACCEDER
+      </button>
+
+      <div class="error-msg" id="login-error"></div>
+    </div>
+
+    <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> VOLVER AL PORTFOLIO</a>
+  </div>
+
+  <script src="/admin/static/login.js"></script>
+</body>
+</html>
